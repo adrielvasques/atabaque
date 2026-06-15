@@ -1,0 +1,34 @@
+# Regras do projeto — Atabaque Studio (Cline)
+
+Guia completo em [docs/CLINE.md](docs/CLINE.md) e arquitetura em
+[docs/architecture.md](docs/architecture.md). Leia-os antes de mudanças não triviais.
+
+## Essencial
+
+- **Idioma**: código, comentários, docs e UI em **português**. Mantenha o padrão.
+- **Build/execução**: use sempre o utilitário único, não os scripts soltos:
+  - `./scripts/atabaque.sh build` · `run` · `appimage` · `windows` · `headless <pcap>` · `extract <pdf>`
+  - Flag `--logs` (ou `-v`) liga os logs de desenvolvimento (`ATABAQUE_LOG`).
+- **Logs em C++**: macros de `src/core/Logging.h` (`ATB_LOG_INFO/WARN/ERROR/DEBUG`),
+  só imprimem com `ATABAQUE_LOG` ligado.
+- **Verificação** (não há testes/CI): `./scripts/atabaque.sh --logs headless <pcap>`
+  e abrir a GUI com `run`.
+
+## Pegadinhas de arquitetura
+
+- O app **não** chama ferramentas externas: o CMake compila a `libatsc3` do fonte
+  e linka (ver `cmake/LibAtsc3.cmake`).
+- `src/core/Atsc3PcapExtractor.*` é o **único** código que toca a libatsc3.
+- **Recursos QML achatados**: ao adicionar um `.qml`, registre em
+  `ATABAQUE_QML_FILES` no `CMakeLists.txt` e referencie pelo **basename**
+  (`qrc:/AtabaqueStudio/<Nome>.qml`).
+- `Theme.qml` é singleton; ícones via image provider `themeicons` (SVGs em
+  `assets/icons/`, recoloridos em runtime).
+
+## Convenções
+
+- Documentos e diretivas ficam em `docs/`.
+- PDFs de norma e extrações **não** são versionados (regeráveis/pesados) —
+  ver `docs/extraction.md`.
+- Em conteúdo do projeto e mensagens de commit, o assistente deste projeto é o
+  **Cline**; não mencione outras marcas de assistente.
