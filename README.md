@@ -22,6 +22,19 @@ A versao atual entrega uma primeira vertical funcional:
 
 Captura ao vivo e editor XML ja aparecem como modulos de produto, mas o backend completo deles ainda e etapa seguinte.
 
+## Começando (clone + build)
+
+```bash
+git clone https://github.com/adrielvasques/atabaque.git
+cd atabaque
+./scripts/atabaque.sh bootstrap   # deps Qt/build (libatsc3 já vem vendorizada)
+./scripts/atabaque.sh build       # compila + bundle
+./scripts/atabaque.sh run         # abre a GUI
+```
+
+Não precisa de `--recursive`: a `libatsc3` é vendorizada (não é submódulo).
+Detalhes de build/AppImage/headless/logs em [docs/build.md](docs/build.md).
+
 ## Dependencias Ubuntu/Debian
 
 ```bash
@@ -48,13 +61,9 @@ Para compilar sem gerar o bundle:
 SKIP_STANDALONE=1 ./scripts/build-qt-mvp.sh
 ```
 
-Se voce clonou sem submodulos, rode:
+A `libatsc3` é **vendorizada** (cópia enxuta já com o patch TV 3.0 aplicado, em `third_party/libatsc3`) — não é submódulo. Logo, basta clonar o repositório; não precisa de `--recursive`. O `bootstrap-third-party.sh` apenas valida a presença/patch (e, como fallback, clona o upstream caso a pasta esteja ausente).
 
-```bash
-./scripts/bootstrap-third-party.sh
-```
-
-Esse script clona a `libatsc3`, fixa o commit base usado no MVP e aplica o patch `patches/libatsc3-tv30-lls-table-ids.patch` com os IDs LLS da TV 3.0 brasileira (`0x90 BAMT`, `0x91 TBSAT`).
+O patch `patches/libatsc3-tv30-lls-table-ids.patch` adiciona os IDs LLS da TV 3.0 brasileira (`0x90 BAMT`, `0x91 TBSAT`) e já vem aplicado na cópia vendorizada.
 
 ## Rodar
 
@@ -119,7 +128,7 @@ src/ui/Theme.qml                Design system (cores, tipografia, espacamento, i
 src/ui/components/              Componentes reutilizaveis (AppButton, DataListCard, ...)
 src/ui/pages/                   Telas (Dashboard, Analise, Captura, Editor, Parser)
 src/ui/Main.qml                 Shell: topbar + navegacao entre paginas
-third_party/libatsc3            Fonte upstream da libatsc3
+third_party/libatsc3            Cópia vendorizada (enxuta) da libatsc3 + patch TV 3.0
 ```
 
 ## Proximos passos de engenharia

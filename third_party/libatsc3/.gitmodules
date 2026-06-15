@@ -1,0 +1,67 @@
+[submodule "Collections-C"]
+	path = Collections-C
+	url = https://github.com/srdja/Collections-C.git
+[submodule "openHEVC"]
+	path = openHEVC
+	url = https://github.com/jjustman/openHEVC.git
+	branch = ffmpeg_update
+[submodule "ffmpeg"]
+	path = ffmpeg
+	url = https://github.com/jjustman/ffmpeg.git
+	branch = libdaa
+[submodule "libwebsockets"]
+	path = libwebsockets
+	url = https://github.com/jjustman/libwebsockets.git
+	branch = master
+[submodule "jsmn"]
+	path = jsmn
+	url = https://github.com/zserge/jsmn.git
+[submodule "gpac"]
+	path = gpac
+	url = https://github.com/gpac/gpac.git
+[submodule "Bear"]
+	path = Bear
+	url = https://github.com/rizsotto/Bear.git
+[submodule "libtree"]
+	path = libtree
+	url = https://github.com/fbuihuu/libtree.git
+[submodule "srt"]
+	path = srt
+	url = https://github.com/jjustman/srt.git
+	branch = master
+[submodule "libusb_android"]
+	path = libusb_android
+	url = https://github.com/jjustman/libusb_android.git
+
+# jjustman-2020-11-30 - all modules below here are not available for 3rd party re-distribution
+[submodule "saankhyalabs-slsdk"]
+	path = saankhyalabs-slsdk
+	url = https://dev.azure.com/NGWP/Mark%20One%20Phone/_git/saankhyalabs-slsdk
+	branch = slsdk-1.2jj
+		
+[submodule "libusb_android"]
+	path = libusb_android
+	url = https://github.com/jjustman/libusb_android.git
+
+
+[submodule "pcre2-win-build"]
+	path = pcre2-win-build
+	url = https://github.com/kiyolee/pcre2-win-build.git
+[submodule "vcpkg"]
+	path = vcpkg
+	url = https://github.com/microsoft/vcpkg.git
+
+[submodule "libdaa"]
+	path = libdaa
+	url = https://dev.azure.com/NGWP/Middleware/_git/libdaa
+[submodule "codornicesrq"]
+	path = codornicesrq
+	url = https://dev.azure.com/NGWP/Middleware/_git/codornicesrq
+[submodule "airwavz_redzone_sdk"]
+	path = airwavz_redzone_sdk
+	url = https://dev.azure.com/NGWP/Middleware/_git/airwavz_redzone_sdk
+
+[submodule "openssl"]
+	path = openssl
+	url = https://github.com/openssl/openssl.git
+

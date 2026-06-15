@@ -66,13 +66,17 @@ arquivos para entender:
 - `Theme.qml` é um **singleton** QML (design system). Ícones via image provider
   `themeicons` (SVGs em `assets/icons/`, recoloridos em tempo de execução).
 
-## libatsc3 (submódulo)
+## libatsc3 (vendorizada)
 
-[../third_party/libatsc3](../third_party/libatsc3) é fixado num commit upstream
-em `bootstrap-third-party.sh` e então recebe o patch
+[../third_party/libatsc3](../third_party/libatsc3) é uma **cópia enxuta**
+(vendorizada, ~18 MB) da libatsc3 — **não é submódulo**. Contém só o necessário
+para compilar o `libatsc3.o` (src/ + `android/atsc3_core/libpcre/include` +
+`openssl`/`srt` headers), sem test_data/specs/instaladores. O patch
 [../patches/libatsc3-tv30-lls-table-ids.patch](../patches/libatsc3-tv30-lls-table-ids.patch)
-com os table IDs LLS da TV 3.0 brasileira (`0x90 BAMT`, `0x91 TBSAT`). Se bumpar
-o commit, revalide o patch.
+(table IDs LLS da TV 3.0 brasileira `0x90 BAMT`/`0x91 TBSAT`) **já vem aplicado**.
+O commit upstream base está fixado em `bootstrap-third-party.sh` (`LIBATSC3_REF`)
+para referência/fallback. Ao mexer na libatsc3, lembre que os `*.o` são ignorados
+pelo git (regenerados pelo build).
 
 ## Convenções
 
